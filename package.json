@@ -1,0 +1,26 @@
+{
+  "name": "acquire",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/sandracrevillen/acquire#readme",
+  "bugs": {
+    "url": "https://github.com/sandracrevillen/acquire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandracrevillen/acquire.git"
+  },
+  "license": "ISC",
+  "author": "sandra",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.0.1",
+    "node-fetch": "^3.3.2"
+  }
+}
