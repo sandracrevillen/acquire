@@ -1,21 +1,17 @@
 // acquire/server.js
 
-// Carga variables de .env.docker (Solo para KUNNA, no para PORT)
 require('dotenv').config(); 
 
 const express = require('express');
 const mongoose = require('mongoose');
 const acquireRouter = require('./routes/acquireRouter'); 
 
-// PUERTO: FIJADO directamente a 3001 para evitar conflictos con 3002
 const PORT = 3001; 
-// MONGO_URI viene inyectada de docker-compose
 const MONGO_URI = process.env.MONGO_URI; 
 
 const app = express();
 app.use(express.json());
 
-// --- MONTAJE DEL ROUTER ---
 app.use('/', acquireRouter);
 
 // --- CONEXIÓN A MONGODB ---

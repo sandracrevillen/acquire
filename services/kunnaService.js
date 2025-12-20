@@ -1,8 +1,8 @@
 // acquire/services/kunnaService.js
 
 // NOTA: Las variables ahora se leen de process.env gracias a dotenv
-// const KUNNA_URL = "https://openapi.kunna.es/data/..."; <--- ¡Eliminar o comentar!
-// const ALIAS = "6339651"; <--- ¡Eliminar o comentar!
+// const KUNNA_URL = "https://openapi.kunna.es/data/..."; 
+// const ALIAS = "6339651"; 
 
 /**
  * Llama a Kunna con un rango [timeStart, timeEnd]
@@ -49,7 +49,7 @@ async function fetchKunna(timeStart, timeEnd) {
     return result; // { columns, values }
 }
 
-// 💡 ¡DECLARACIÓN CLAVE QUE FALTABA!
+
 module.exports = {
     fetchKunna
 };

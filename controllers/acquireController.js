@@ -1,19 +1,13 @@
 // acquire/controllers/acquireController.js
 
-// Importaciones necesarias (asumiendo nombres estándar)
 const fetchKunna = require('../services/kunnaService').fetchKunna;
 const Document = require('../models/AcquireData'); 
 
-// *** DEFINICIONES REQUERIDAS POR EL MODELO ***
-// Asumiendo estos valores o sacándolos de variables de entorno (.env)
-const KUNNA_ALIAS = process.env.KUNNA_ALIAS || '6339651'; // Alias del contador (Requerido: alias)
-const SCALER_VERSION = process.env.SCALER_VERSION || 'v1.0'; // Versión del scaler (Requerido: scalerVersion)
+const KUNNA_ALIAS = process.env.KUNNA_ALIAS || '6339651'; 
+const SCALER_VERSION = process.env.SCALER_VERSION || 'v1.0'; 
 
 // --- UTILITY FUNCTIONS ---
 
-/**
- * Calcula el rango de tiempo necesario para la petición a Kunna.
- */
 function calculateDateRange() {
     const today = new Date();
     
@@ -53,7 +47,7 @@ function mapKunnaDataToFeatures(kunnaResult, targetDate) {
         alias: KUNNA_ALIAS,              // Añadido
         featureCount: features.length,   // Añadido (debe ser 7)
         scalerVersion: SCALER_VERSION,   // Añadido
-        // -----------------------------------------------------------------
+        
         
         features: features,       // Array de 7 valores para la predicción
         dailyValues: dailyValues, 
@@ -71,8 +65,6 @@ function mapKunnaDataToFeatures(kunnaResult, targetDate) {
     };
 }
 
-
-// --- MAIN CONTROLLER FUNCTION: POST /data ---
 
 async function acquireData(req, res) {
     try {
